@@ -1,0 +1,8 @@
+/references/
+/build/
+/node_modules/
+/oap-sdk/
+/private/
+__pycache__/
+*.mgu
+*.tgz

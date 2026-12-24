@@ -1,0 +1,30 @@
+{
+  "id": "ahg_diagnostics",
+  "title": "AHG Diagnostics",
+  "description": "Read-only electrical and diagnostic evidence viewer by After Hours Garage.",
+  "vendor": "After Hours Garage",
+  "version": "0.1.0",
+  "loggingId": "AHG1",
+  "iconGlyph": "AHG",
+  "mguHmi": ["ID7"],
+  "autostart": false,
+  "maxDiskUsage": 2097152,
+  "signals": {
+    "de.bmw.infotainment.vehicle.CDS": {
+      "_optional": "Vehicle-reported 12 V state of charge",
+      "statusBattery2": "s"
+    }
+  },
+  "screens": [
+    { "name": "MAIN", "kind": "canvas", "title": "AHG Diagnostics",
+      "buttons": [["BTN_PAGE", "Next page"], ["BTN_ACTION", "Action"], ["BTN_NEXT", "Next item"], ["BTN_SETTINGS", "Settings"]] }
+  ],
+  "settings": [
+    { "key": "theme", "type": "choice", "label": "Accent", "default": "ice", "options": [["ice", "Blue"]] },
+    { "key": "scenario", "type": "choice", "label": "Desktop scenario", "default": "electrical", "options": [
+      ["electrical", "Electrical concern"], ["normal", "No faults"], ["partial", "Partial response"],
+      ["offline", "Disconnected"], ["missing", "No signals"]
+    ] },
+    { "key": "logInterval", "type": "number", "label": "Logging interval", "default": 2, "unit": "s", "steps": [2, 5, 10] }
+  ]
+}

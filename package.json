@@ -1,0 +1,13 @@
+{
+  "name": "ahg-diagnostics-development",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "emulate": "python scripts/workspace.py emulator",
+    "preview:build": "python scripts/workspace.py preview",
+    "package:store": "python scripts/workspace.py store"
+  },
+  "devDependencies": { "playwright": "1.66.1" }
+}
