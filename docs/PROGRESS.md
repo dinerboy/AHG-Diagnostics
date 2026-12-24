@@ -2,8 +2,8 @@
 
 ## GitHub distribution
 
-- Pushed the project source to the private [dinerboy/AHG-Diagnostics repository](https://github.com/dinerboy/AHG-Diagnostics) on the owner's request.
-- Published the existing 0.1.1 package through the [MGU Store catalog release](https://github.com/dinerboy/AHG-Diagnostics/releases/tag/catalog). Downloaded its catalog, package and icon from GitHub and checked their hashes, asset links and package length. Select the Releases channel in MGU Store with a GitHub account that has read access.
+- Published the project source in the public [dinerboy/AHG-Diagnostics repository](https://github.com/dinerboy/AHG-Diagnostics) on the owner's request.
+- Published the existing 0.1.1 package through the [MGU Store catalog release](https://github.com/dinerboy/AHG-Diagnostics/releases/tag/catalog). Downloaded the catalog, package and icon without GitHub authentication and verified their hashes, asset links and package length. Select the Releases channel in MGU Store.
 - The GitHub archive is identical to the USB archive. The App Manager disk-usage refusal remains unresolved.
 
 ## 0.1.1 installation retry
