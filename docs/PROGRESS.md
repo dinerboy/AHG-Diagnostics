@@ -1,12 +1,18 @@
 # Progress
 
+## 0.1.1 installation retry
+
+- The owner's second screenshot shows that the Store detected 0.1.1. App Manager again returned `E_APP_MANAGER_MAX_DISK_USAGE_EXCEEDED` and reported no installation.
+- The package digest and expanded file size were rechecked locally. The Store injects donor SDK files on the head unit, and App Manager reserves space across registered apps. Neither the prepared payload size nor the target's available reservation is visible in the screenshot.
+- Next action is to inspect the failed install in the Store phone page's updater log. Preserve the relevant error and requested/available-byte lines. If those counts are absent, record the Store, deploy and firmware versions and the Storage screen.
+
 ## 0.1.1 package correction
 
 - The owner's screenshot showed that MGU Store detected the USB catalog and refused 0.1.0 with an app manager disk-usage error. It reported no installation. Head-unit quota counters were unavailable.
 - The 0.1.0 archive had 2,942,361 expanded payload bytes against a 2,097,152-byte reservation. The Store deploy source also documents refusals when the shared reservation across apps runs short. The exact rejection branch on the target remains unverified.
 - Staged only the English AHG resources needed by the app. The 0.1.1 archive contains 1,284,919 expanded bytes and retains the 2,097,152-byte reservation. Its compressed length is 500,972 bytes and its SHA-256 is `5f8184380410f73f35ec303fb1c62966afc08646cf6d5a568b2372c89132ff38`.
 - Packaging rejects an archive whose expanded file payload fails the declared quota check. The new regression test reproduces the mismatch locally. All 11 app tests, the package regression test and Python compilation passed. The compact 0.1.1 build rendered its electrical screen at 1920 × 720 in the Windows emulator. Two builds produced the same digest, and the USB copy matches it.
-- The USB-ready copy is under `build/usb-0.1.1/mgu-repo/ahg-diagnostics/`. Next action is an owner-authorized stationary retry of 0.1.1 after the usual compatibility checks. If the error recurs, get the exact AppDiskSpaceManager allocation and available-byte line through Store logs to distinguish the shared budget from the package size.
+- The USB-ready copy is under `build/usb-0.1.1/mgu-repo/ahg-diagnostics/`. The owner's retry result is recorded above.
 
 ## 0.1.0 local checkpoint
 
