@@ -1,5 +1,11 @@
 # Progress
 
+## GitHub distribution
+
+- Pushed the project source to the private [dinerboy/AHG-Diagnostics repository](https://github.com/dinerboy/AHG-Diagnostics) on the owner's request.
+- Published the existing 0.1.1 package through the [MGU Store catalog release](https://github.com/dinerboy/AHG-Diagnostics/releases/tag/catalog). Downloaded its catalog, package and icon from GitHub and checked their hashes, asset links and package length. Select the Releases channel in MGU Store with a GitHub account that has read access.
+- The GitHub archive is identical to the USB archive. The App Manager disk-usage refusal remains unresolved.
+
 ## 0.1.1 installation retry
 
 - The owner's second screenshot shows that the Store detected 0.1.1. App Manager again returned `E_APP_MANAGER_MAX_DISK_USAGE_EXCEEDED` and reported no installation.
