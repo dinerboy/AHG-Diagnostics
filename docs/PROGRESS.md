@@ -5,6 +5,7 @@
 - The owner reported the same App Manager error after fetching 0.1.1 from GitHub. USB and GitHub carry the same package.
 - The Store injects donor SDK modules and repacks the app before App Manager handles it. The compact 0.1.1 archive was checked before that step and still reserved only 2 MiB. Version 0.1.2 uses the pinned community kit's 20 MiB reservation and retains the compact payload and bounded logging.
 - Eleven app tests and the package-size regression test passed. The preview build reported the expected version and reservation. Repeat Store builds produced a 500,979-byte archive, 1,284,920 expanded bytes before SDK injection, with SHA-256 `87fa750c65bf9c901a94e15aa24073cacb45335966fd9e2cf5faa9b061c568fa`.
+- With the owner's approval, updated the [public MGU Store catalog](https://github.com/dinerboy/AHG-Diagnostics/releases/tag/catalog) to 0.1.2. Downloaded the catalog, package and icon anonymously and verified the digests and the 20 MiB reservation in the downloaded package.
 - Next action is the owner's stationary retry on 0.1.2. If the error recurs, obtain the requested and available byte counts from the Store logs. An exhausted shared App Manager reservation can still block the new package.
 
 ## GitHub distribution
