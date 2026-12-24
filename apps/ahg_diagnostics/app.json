@@ -3,12 +3,12 @@
   "title": "AHG Diagnostics",
   "description": "Read-only electrical and diagnostic evidence viewer by After Hours Garage.",
   "vendor": "After Hours Garage",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "loggingId": "AHG1",
   "iconGlyph": "AHG",
   "mguHmi": ["ID7"],
   "autostart": false,
-  "maxDiskUsage": 2097152,
+  "maxDiskUsage": 20971520,
   "signals": {
     "de.bmw.infotainment.vehicle.CDS": {
       "_optional": "Vehicle-reported 12 V state of charge",

@@ -11,6 +11,6 @@
 | Health timeline and categorized live-data dashboard | Emulator tested only | Simulated voltage, engine activity and fault events. No automatic diagnosis. Stationary interaction is intended. |
 | Session persistence, rotation, local reports, provider failures and cancellation | Implemented and locally tested | Automated domain and persistence tests plus local emulator export. Vehicle filesystem behavior is unverified. |
 | Live ECU/UDS, fault clearing and any vehicle writes | Unsupported | No vehicle diagnostic transport is wired to the scanner. |
-| Store archive and catalog | Implemented and locally tested | SDK-free layout, manifest, archive, expanded size and digest validated. USB discovery observed for 0.1.0 and 0.1.1. The target rejected both with an App Manager disk-usage error. Installation awaits the target's allocation detail. |
+| Store archive and catalog | Implemented and locally tested | SDK-free layout, manifest, archive, expanded size and digest validated. USB discovery observed for 0.1.0 and 0.1.1. Both were rejected at App Manager's disk-usage check. The 0.1.2 reservation change awaits vehicle validation. |
 | Read-only service inspection and simulated service tests | Planned | Future module and separate review. |
 | Configuration inspection and coding studio | Planned | Separate future design. Native coding writes require their own approval, verified compatibility and rollback. |
