@@ -3,7 +3,7 @@
   "title": "AHG Diagnostics",
   "description": "Read-only electrical and diagnostic evidence viewer by After Hours Garage.",
   "vendor": "After Hours Garage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "loggingId": "AHG1",
   "iconGlyph": "AHG",
   "mguHmi": ["ID7"],

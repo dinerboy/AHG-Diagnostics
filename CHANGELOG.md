@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Reduced the expanded OAP package from 2,942,361 to 1,284,919 bytes by omitting unused translation data. Retained the 2 MiB app reservation.
+- Added a build-time quota check and a regression test for compressed downloads that expand beyond the reservation.
+
 ## 0.1.0
 
 - Added six native RHMI canvas screens, clearly labeled desktop fixtures, touch and rotary navigation, and lifecycle-bound sampling.

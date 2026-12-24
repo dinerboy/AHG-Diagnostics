@@ -1,6 +1,10 @@
-# Deployment review for 0.1.0
+# Deployment review for 0.1.1
 
-**Owner approval required.** The `ahg_diagnostics@0.1.0.tgz` candidate and `catalog.json` are generated in `build/store/`. The artifact is 1,301,967 bytes, with SHA-256 `030a522fb015c41f748a583fdf3ae6fcd8a5282e66adbc74a19b1a07b0c80f34`. The target is iDrive 7 (ID7). The package has its own app id, RHMI resources and foreground app settings. It contains no BMW SDK or bundled renderer binary. A compatible MGU Store must be able to provision the OAP SDK from its own stock donor. The desktop review used the pinned revisions in [REFERENCES.md](REFERENCES.md), including a Store checkout whose app manifest is version 0.9.64. The owner's actual versions and firmware are unknown.
+**Owner approval required.** The `ahg_diagnostics@0.1.1.tgz` candidate and `catalog.json` are generated in `build/store/`. The artifact is 500,972 bytes, with SHA-256 `5f8184380410f73f35ec303fb1c62966afc08646cf6d5a568b2372c89132ff38`. The target is iDrive 7 (ID7). The package has its own app id, RHMI resources and foreground app settings. It contains no BMW SDK or bundled renderer binary. A compatible MGU Store must be able to provision the OAP SDK from its own stock donor. The desktop review used the pinned revisions in [REFERENCES.md](REFERENCES.md), including a Store checkout whose app manifest is version 0.9.64. The owner's actual versions and firmware are unknown.
+
+The ready-to-copy USB layout is `build/usb-0.1.1/mgu-repo/ahg-diagnostics/`. Replace the previous AHG catalog and keep its icon and new archive together. The expanded file payload is 1,284,919 bytes versus a declared 2 MiB reservation. The on-unit donor and available shared app reservation remain target-dependent.
+
+If the Store repeats the app-manager disk-usage error, use the Store's available logs to look for an `AppDiskSpaceManager::allocate` detail with requested and available bytes. A shortage in the shared reservation can block any new package. Preserve the error and installed versions for review before changing other apps.
 
 ## Preflight after authorization
 
@@ -14,6 +18,6 @@
 
 Return to the Store's Installed screen, select AHG Diagnostics and use Remove after confirming the installed app id. Confirm the tile is absent and that factory HMI and the prior Store apps work. Remove the AHG-only source if one was added. Preserve any owner-approved evidence before uninstalling because app-local data may be removed by the installed version's lifecycle. If removal fails or the head unit behaves abnormally, stop and use the exact installed Store/deploy version's documented recovery path with the owner. Do not re-root or change firmware to recover this app.
 
-Vehicle deployment, upstream publication and real vehicle diagnosis are separate activities. The reported charging code and driver-assistance behavior require professional evaluation if evidence remains inconclusive. The package does not provide confirmation of a cause.
+The owner's 0.1.0 attempt verified USB discovery. The Store reported the installation failed. Version 0.1.1 awaits vehicle validation. The reported charging code and driver-assistance behavior require professional evaluation if evidence remains inconclusive. The package does not provide confirmation of a cause.
 
 [Store publishing guide](https://github.com/robertnisipeanu/mgu-store/blob/92f482bd0ddf83615a00745ebfff4c3c38d1611b/docs/PUBLISHING.md)

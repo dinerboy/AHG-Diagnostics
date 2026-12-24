@@ -56,12 +56,30 @@ def stage(work, emulator):
                 (app_stage / original.name).write_text(
                     original.read_text(encoding="utf-8"), encoding="utf-8", newline="\n"
                 )
+    compact_ahg_builder(work / "kit/tools/build.py")
     if emulator:
         replace_once(work / "kit/tools/emu.js",
                      "[path.join(ROOT, 'kit', 'tools', 'build.py'), id]",
                      "[path.join(ROOT, 'kit', 'tools', 'build.py'), id, '--preview-only']")
     runtime = work / "kit/runtime"
     shutil.copyfile(work / "UPSTREAM-LICENSE.txt", runtime / "LICENSE.upstream.txt")
+
+
+def compact_ahg_builder(builder):
+    # AHG's UI is English. Keep the Latin atlases, and keep the stock build
+    # behavior for reference apps. Skip translation catalogs and unused CJK data.
+    replace_once(builder,
+        "    hmi_locales = discover_hmi_locales() if language == 'en' else {}",
+        "    ahg = spec['id'] == 'ahg_diagnostics' and language == 'en'\n"
+        "    hmi_locales = discover_hmi_locales() if language == 'en' and not ahg else {}")
+    replace_once(builder,
+        "        if os.path.isdir(p):\n"
+        "            shutil.copytree(p, os.path.join(src, 'javascript', 'kit', f))",
+        "        if ahg and f == 'locales':\n"
+        "            continue\n"
+        "        if os.path.isdir(p):\n"
+        "            excluded = shutil.ignore_patterns('cjk.json') if ahg and f == 'fonts' else None\n"
+        "            shutil.copytree(p, os.path.join(src, 'javascript', 'kit', f), ignore=excluded)")
 
 
 def store_builder(work):

@@ -1,6 +1,6 @@
 # AHG Diagnostics
 
-AHG Diagnostics is an original native iDrive 7 diagnostic app from After Hours Garage. Version 0.1.0 is a local development release for the G30 530e project. The desktop emulator uses labeled synthetic vehicle data. Target firmware and installed app versions await verification.
+AHG Diagnostics is an original native iDrive 7 diagnostic app from After Hours Garage. Version 0.1.1 is a local development release for the G30 530e project. The desktop emulator uses labeled synthetic vehicle data. Target firmware and installed app versions await verification.
 
 ![AHG Diagnostics overview in the Windows MGU emulator](docs/previews/overview.png)
 

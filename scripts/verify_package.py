@@ -39,6 +39,11 @@ def make_catalog(work, out, app_id):
         pkg = json.loads(read("package.json"))
         require((pkg["name"], pkg["version"], pkg["mguHmi"]) == (app_id, version, ["ID7"]), "Package identity mismatch")
         require("mguAppStartType" not in pkg and not app["autostart"], "App must be foreground only")
+        quota = pkg["oapAppSettings"]["maxDiskUsage"]
+        expanded = sum(member.size for member in members if member.isfile())
+        require(type(quota) is int and quota == app["maxDiskUsage"] and quota > 0,
+                "Invalid OAP package disk reservation")
+        require(expanded < quota, f"Expanded OAP package ({expanded} bytes) exceeds its {quota}-byte disk reservation")
         manifest = json.loads(read("manifest.json"))
         proxies = manifest["proxies"]
         require(proxies["de.bmw.infotainment.vehicle.CDS"]["attributes"] == {"statusBattery2": "s"},
@@ -66,4 +71,5 @@ def make_catalog(work, out, app_id):
                      "sha256": hashlib.sha256(artifact.read_bytes()).hexdigest()},
     }
     (out / "catalog.json").write_text(json.dumps({"schema": 2, "components": [record]}, indent=2) + "\n", encoding="utf-8")
-    print(f"Store package verified: {record['artifact']['sha256']}  {artifact.name}")
+    print(f"Store package verified: {record['artifact']['sha256']}  {artifact.name}"
+          f" ({expanded} bytes expanded, {quota} reserved)")
