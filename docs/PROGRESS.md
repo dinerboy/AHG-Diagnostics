@@ -15,7 +15,7 @@
 | Node 8.16.2 `--check` | Passed on all AHG runtime JavaScript files. Compatibility parser ran from an isolated npm cache. |
 | `python -m py_compile scripts/workspace.py scripts/verify_package.py` | Passed. |
 | `node scripts/check-emulator.cjs 8079` | Passed in Edge at 1600 × 900 and 860 × 720 desktop viewport sizes. Native canvas remained 1920 × 720. Verified selected tabs, touchscreen target activation, scan/export, session logging, dashboard pinning, Back/Open, and rotary focus/press. Visual evidence is in `docs/previews/`. |
-| `npm run package:store` | ID7 catalog, archive paths and identity, SDK-free contents, RHMI resources, PNG and subscription-only application signal verified. `ahg_diagnostics@0.1.0.tgz` is 1,301,976 bytes, SHA-256 `3c60cc2fa8e80e17de06038139012388577a6a22ba4949808e4978f776fa251a`. |
+| `npm run package:store` | ID7 catalog, archive paths and identity, SDK-free contents, RHMI resources, PNG and subscription-only application signal verified. `ahg_diagnostics@0.1.0.tgz` is 1,301,967 bytes, SHA-256 `030a522fb015c41f748a583fdf3ae6fcd8a5282e66adbc74a19b1a07b0c80f34`. |
 
 ## Outstanding
 

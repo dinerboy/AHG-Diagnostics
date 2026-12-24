@@ -1,6 +1,6 @@
 # Deployment review for 0.1.0
 
-**Owner approval required.** The `ahg_diagnostics@0.1.0.tgz` candidate and `catalog.json` are generated in `build/store/`. The artifact is 1,301,976 bytes, with SHA-256 `3c60cc2fa8e80e17de06038139012388577a6a22ba4949808e4978f776fa251a`. The target is iDrive 7 (ID7). The package has its own app id, RHMI resources and foreground app settings. It contains no BMW SDK or bundled renderer binary. A compatible MGU Store must be able to provision the OAP SDK from its own stock donor. The desktop review used the pinned revisions in [REFERENCES.md](REFERENCES.md), including a Store checkout whose app manifest is version 0.9.64. The owner's actual versions and firmware are unknown.
+**Owner approval required.** The `ahg_diagnostics@0.1.0.tgz` candidate and `catalog.json` are generated in `build/store/`. The artifact is 1,301,967 bytes, with SHA-256 `030a522fb015c41f748a583fdf3ae6fcd8a5282e66adbc74a19b1a07b0c80f34`. The target is iDrive 7 (ID7). The package has its own app id, RHMI resources and foreground app settings. It contains no BMW SDK or bundled renderer binary. A compatible MGU Store must be able to provision the OAP SDK from its own stock donor. The desktop review used the pinned revisions in [REFERENCES.md](REFERENCES.md), including a Store checkout whose app manifest is version 0.9.64. The owner's actual versions and firmware are unknown.
 
 ## Preflight after authorization
 

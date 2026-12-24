@@ -47,8 +47,15 @@ def stage(work, emulator):
     with tarfile.open(fileobj=io.BytesIO(archive.stdout)) as source:
         source.extractall(work, filter="data")
     (work / "LICENSE").replace(work / "UPSTREAM-LICENSE.txt")
-    if (ROOT / "apps" / APP).is_dir():
-        shutil.copytree(ROOT / "apps" / APP, work / "apps" / APP, dirs_exist_ok=True)
+    app_source = ROOT / "apps" / APP
+    if app_source.is_dir():
+        app_stage = work / "apps" / APP
+        shutil.copytree(app_source, app_stage, dirs_exist_ok=True)
+        for original in app_source.iterdir():
+            if original.is_file() and original.suffix in (".js", ".json"):
+                (app_stage / original.name).write_text(
+                    original.read_text(encoding="utf-8"), encoding="utf-8", newline="\n"
+                )
     if emulator:
         replace_once(work / "kit/tools/emu.js",
                      "[path.join(ROOT, 'kit', 'tools', 'build.py'), id]",
